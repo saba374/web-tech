@@ -3,444 +3,316 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web Technologies | Saba Batool</title>
-  
+  <title>Web Technologies - Saba Batool</title>
   <style>
-    /* Default Palette 1: Classic Navy & Teal */
     :root {
-      --primary: #1a365d;
-      --accent: #0d9488;
-      --accent-hover: #0f766e;
-      --accent-bg: #f0fdfa;
-      --accent-border: #ccfbf1;
-      --text-dark: #1e293b;
-      --text-muted: #475569;
-      --bg-page: #f8fafc;
-      --card-bg: #ffffff;
-      --border: #e2e8f0;
-      --card-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.06), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+      --bg: #131815;
+      --card: #1a201c;
+      --border: #2a332d;
+      --text: #ebf0eb;
+      --muted: #98a39b;
+      --accent: #7ec89b;
+      --line: #5b543b;
+      --shadow: none;
     }
 
-    /* Palette 2: Deep Emerald & Forest */
-    body[data-theme="emerald"] {
-      --primary: #064e3b;
-      --accent: #059669;
-      --accent-hover: #047857;
-      --accent-bg: #ecfdf5;
-      --accent-border: #a7f3d0;
-    }
-
-    /* Palette 3: Royal Burgundy & Plum */
-    body[data-theme="burgundy"] {
-      --primary: #701a75;
-      --accent: #c026d3;
-      --accent-hover: #a21caf;
-      --accent-bg: #fdf4ff;
-      --accent-border: #f5d0fe;
-    }
-
-    /* Palette 4: Modern Indigo & Cobalt */
-    body[data-theme="indigo"] {
-      --primary: #1e1b4b;
-      --accent: #4f46e5;
-      --accent-hover: #4338ca;
-      --accent-bg: #eef2ff;
-      --accent-border: #c7d2fe;
+    body.light-mode {
+      --bg: #f4f2eb;
+      --card: #fdfcf9;
+      --border: #e2dfd5;
+      --text: #173d2c;
+      --muted: #676f69;
+      --accent: #1d5e45;
+      --line: #c7a96b;
+      --shadow: 0 4px 18px rgba(23, 61, 44, 0.05);
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-dark);
-      line-height: 1.6;
-      padding: 25px 15px;
-      transition: background-color 0.25s ease;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+      transition: background-color 0.25s, color 0.25s;
     }
 
     .container {
-      max-width: 920px;
+      max-width: 1020px;
       margin: 0 auto;
+      padding: 0 24px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Top Strip */
-    .top-strip {
-      background-color: var(--primary);
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 8px;
-      margin-bottom: 25px;
+    header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: var(--card-shadow);
-      transition: background-color 0.3s ease;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .top-strip .course-name {
+    .logo {
+      font-size: 13px;
       font-weight: 700;
-      font-size: 1.1rem;
-      letter-spacing: 0.5px;
+      letter-spacing: 2px;
     }
 
-    .color-switcher {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .color-btn {
-      background-color: #ffffff;
-      color: var(--primary);
-      border: none;
-      padding: 6px 14px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-      transition: transform 0.15s ease, background-color 0.2s ease;
-    }
-
-    .color-btn:hover {
-      transform: scale(1.04);
-      background-color: #f1f5f9;
-    }
-
-    .color-indicator {
-      width: 10px;
-      height: 10px;
+    .theme-btn {
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      background-color: var(--accent);
-      display: inline-block;
-    }
-
-    /* Header Profile Card */
-    .header-card {
-      background: var(--card-bg);
       border: 1px solid var(--border);
-      border-top: 5px solid var(--primary);
-      border-radius: 10px;
-      padding: 30px;
-      margin-bottom: 25px;
-      box-shadow: var(--card-shadow);
-      text-align: center;
-      transition: border-top-color 0.3s ease;
-    }
-
-    .header-card h1 {
-      font-size: 2.3rem;
-      color: var(--primary);
-      margin-bottom: 6px;
-      transition: color 0.3s ease;
-    }
-
-    .header-card .uni-name {
-      font-size: 1.15rem;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 18px;
-      transition: color 0.3s ease;
-    }
-
-    .info-bar {
+      background-color: var(--card);
+      color: var(--text);
+      font-size: 16px;
+      cursor: pointer;
       display: flex;
+      align-items: center;
       justify-content: center;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, background-color 0.25s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      padding: 56px 0 42px;
+    }
+
+    .hero h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 64px;
+      font-weight: 400;
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .info-row {
+      display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 24px;
+      font-size: 13px;
+      color: var(--muted);
     }
 
-    .info-pill {
-      background-color: #f1f5f9;
-      border: 1px solid var(--border);
-      padding: 6px 14px;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      color: var(--text-dark);
+    .info-row strong {
+      color: var(--text);
+      margin-right: 6px;
     }
 
-    .info-pill a {
+    .email-link {
       color: var(--accent);
       text-decoration: none;
-      font-weight: 600;
-      transition: color 0.3s ease;
     }
 
-    .info-pill a:hover {
+    .email-link:hover {
       text-decoration: underline;
     }
 
-    /* Content Cards */
-    .section-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 26px 30px;
-      margin-bottom: 25px;
-      box-shadow: var(--card-shadow);
+    .coursework {
+      padding: 20px 0 64px;
     }
 
-    .section-title {
-      font-size: 1.35rem;
-      color: var(--primary);
-      margin-bottom: 12px;
-      border-bottom: 2px solid var(--accent);
-      display: inline-block;
-      padding-bottom: 4px;
-      transition: color 0.3s ease, border-bottom-color 0.3s ease;
+    .coursework h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 24px;
     }
 
-    .about-text {
-      color: var(--text-muted);
-      font-size: 1rem;
-      line-height: 1.75;
-      text-align: justify;
-      margin-bottom: 16px;
-    }
-
-    .tag-container {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tag {
-      background-color: var(--accent-bg);
-      color: var(--accent);
-      border: 1px solid var(--accent-border);
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 5px 12px;
-      border-radius: 5px;
-      transition: all 0.3s ease;
-    }
-
-    /* Coursework Grid */
-    .work-grid {
+    .cards {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
-      margin-top: 15px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
     }
 
-    .work-card {
-      background: var(--card-bg);
+    .card {
+      position: relative;
+      background-color: var(--card);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 8px;
-      padding: 22px;
-      text-decoration: none;
-      color: var(--text-dark);
+      border-radius: 6px;
+      padding: 34px 30px;
+      min-height: 230px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: var(--card-shadow);
-      transition: all 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s, transform 0.2s, background-color 0.25s;
     }
 
-    .work-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08);
-      border-top-color: var(--primary);
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
     }
 
-    .work-card h3 {
-      font-size: 1.25rem;
-      color: var(--primary);
-      margin-bottom: 8px;
-      transition: color 0.3s ease;
+    .circle-decor {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      width: 68px;
+      height: 68px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
     }
 
-    .work-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-      line-height: 1.5;
+    .circle-decor::before,
+    .circle-decor::after {
+      content: "";
+      position: absolute;
+      background-color: var(--line);
     }
 
-    .work-card .card-action {
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--accent);
-      margin-top: auto;
-      transition: color 0.3s ease;
+    .circle-decor::before {
+      width: 1px;
+      height: 100%;
+      left: 50%;
+      top: 0;
     }
 
-    .work-card:hover .card-action {
-      color: var(--primary);
+    .circle-decor::after {
+      height: 1px;
+      width: 100%;
+      top: 50%;
+      left: 0;
     }
 
-    /* Footer */
+    .card h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-top: 16px;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 82%;
+      margin-bottom: 28px;
+    }
+
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+
+    .arrow {
+      width: 26px;
+      height: 26px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
     footer {
-      text-align: center;
-      margin-top: 30px;
-      padding: 15px 0;
-      font-size: 0.85rem;
-      color: var(--text-muted);
       border-top: 1px solid var(--border);
+      padding: 24px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--muted);
     }
 
-    @media (max-width: 600px) {
-      body {
-        padding: 12px;
+    @media (max-width: 720px) {
+      .hero h1 {
+        font-size: 46px;
       }
-      .header-card {
-        padding: 20px;
-      }
-      .info-bar {
-        flex-direction: column;
-        gap: 8px;
-      }
-      .top-strip {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
+
+      .cards {
+        grid-template-columns: 1fr;
       }
     }
   </style>
 </head>
 <body>
-
   <div class="container">
-
-    <!-- Top Course Strip with Theme Color Button -->
-    <div class="top-strip">
-      <div class="course-name">WEB TECHNOLOGIES &bull; BCS-V-A</div>
-      <div class="color-switcher">
-        <button class="color-btn" id="changeColorBtn" title="Click to cycle color schemes">
-          <span class="color-indicator"></span>
-          <span id="colorName">Theme: Navy & Teal</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Student Profile Card -->
-    <header class="header-card">
-      <h1>Saba Batool</h1>
-      <div class="uni-name">Fatima Jinnah Women University</div>
-      
-      <div class="info-bar">
-        <div class="info-pill"><strong>Roll No:</strong> FA24B1-CS-018</div>
-        <div class="info-pill">
-          <strong>Email:</strong> 
-          <a href="mailto:fa24b1-cs-018@fjwu.edu.pk">fa24b1-cs-018@fjwu.edu.pk</a>
-        </div>
-        <div class="info-pill"><strong>Semester:</strong> 5th Semester</div>
-      </div>
+    <header>
+      <div class="logo">WEB TECHNOLOGIES</div>
+      <button id="theme-toggle" class="theme-btn" aria-label="Toggle theme">☀</button>
     </header>
 
-    <!-- About Me Section -->
-    <section class="section-card">
-      <h2 class="section-title">About Me</h2>
-      <p class="about-text">
-        I am Saba Batool, a Computer Science student at Fatima Jinnah Women University, currently pursuing my 5th semester. I have a strong interest in technology, particularly Artificial Intelligence, Machine Learning, and Web Development. I enjoy learning new skills, solving problems, and exploring innovative ideas. I am continuously working to improve my programming and technical abilities through academic projects and practical experience. My goal is to become a skilled professional in the field of technology, pursue higher education abroad, and contribute to meaningful projects through my knowledge and creativity.
-      </p>
+    <main>
+      <section class="hero">
+        <h1>Saba Batool</h1>
+        <div class="info-row">
+          <span><strong>Roll No.</strong> FA24B1-CS-018</span>
+          <span><strong>Semester</strong> 5th</span>
+          <span><strong>Email</strong> <a href="mailto:fa24b1-cs-018@fjwu.edu.pk" class="email-link">fa24b1-cs-018@fjwu.edu.pk</a></span>
+        </div>
+      </section>
 
-      <div class="tag-container">
-        <span class="tag">Artificial Intelligence</span>
-        <span class="tag">Machine Learning</span>
-        <span class="tag">Web Development</span>
-        <span class="tag">Problem Solving</span>
-      </div>
-    </section>
+      <section class="coursework">
+        <h2>My Coursework</h2>
+        <div class="cards">
+          <a href="#" class="card">
+            <div class="circle-decor"></div>
+            <div>
+              <h3>Class Tasks</h3>
+              <p>Practical exercises and work completed during class.</p>
+            </div>
+            <div class="card-link">
+              <span>EXPLORE CLASS TASKS</span>
+              <span class="arrow">→</span>
+            </div>
+          </a>
 
-    <!-- Coursework / My Work Section -->
-    <section class="section-card">
-      <h2 class="section-title">My Work</h2>
-      <p style="color: var(--text-muted); font-size: 0.95rem; margin-top: 6px; margin-bottom: 12px;">
-        Click on any category below to access all coursework, laboratory submissions, and quizzes.
-      </p>
+          <a href="#" class="card">
+            <div class="circle-decor"></div>
+            <div>
+              <h3>Home Tasks</h3>
+              <p>Independent assignments and projects completed at home.</p>
+            </div>
+            <div class="card-link">
+              <span>EXPLORE HOME TASKS</span>
+              <span class="arrow">→</span>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
 
-      <div class="work-grid">
-        <!-- Class Tasks Box -->
-        <a href="class_tasks/index.html" class="work-card">
-          <div>
-            <h3>Class Tasks</h3>
-            <p>Hands-on practical laboratory tasks and in-class web development exercises.</p>
-          </div>
-          <div class="card-action">View Class Tasks &rarr;</div>
-        </a>
-
-        <!-- Home Tasks Box -->
-        <a href="home_tasks/index.html" class="work-card">
-          <div>
-            <h3>Home Tasks</h3>
-            <p>Homework projects and independent practical assignments completed throughout the course.</p>
-          </div>
-          <div class="card-action">View Home Tasks &rarr;</div>
-        </a>
-
-        <!-- Quizzes Box -->
-        <a href="quizes/index.html" class="work-card">
-          <div>
-            <h3>Quizzes</h3>
-            <p>Assessment quizzes, concept evaluations, and semester quiz solutions.</p>
-          </div>
-          <div class="card-action">View Quizzes &rarr;</div>
-        </a>
-      </div>
-    </section>
-
-    <!-- Footer -->
     <footer>
-      <p>&copy; <span id="year"></span> Saba Batool (FA24B1-CS-018) &bull; Fatima Jinnah Women University &bull; Web Technologies</p>
+      <span>© 2026 Saba Batool</span>
+      <span>Fatima Jinnah Women University · Web Technologies</span>
     </footer>
-
   </div>
 
   <script>
-    // Set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggleBtn = document.getElementById("theme-toggle");
 
-    // Professional Color Themes
-    const themes = [
-      { id: 'default', name: 'Navy & Teal' },
-      { id: 'emerald', name: 'Emerald Green' },
-      { id: 'burgundy', name: 'Royal Plum' },
-      { id: 'indigo', name: 'Modern Indigo' }
-    ];
+    toggleBtn.addEventListener("click", function () {
+      document.body.classList.toggle("light-mode");
 
-    let currentThemeIndex = 0;
-    const colorBtn = document.getElementById('changeColorBtn');
-    const colorName = document.getElementById('colorName');
-
-    function setTheme(index) {
-      currentThemeIndex = index;
-      const theme = themes[index];
-      
-      if (theme.id === 'default') {
-        document.body.removeAttribute('data-theme');
+      if (document.body.classList.contains("light-mode")) {
+        toggleBtn.textContent = "☾";
       } else {
-        document.body.setAttribute('data-theme', theme.id);
+        toggleBtn.textContent = "☀";
       }
-      
-      colorName.textContent = 'Theme: ' + theme.name;
-      localStorage.setItem('preferred_color_theme', theme.id);
-    }
-
-    // Load saved theme from localStorage
-    const savedTheme = localStorage.getItem('preferred_color_theme');
-    if (savedTheme) {
-      const foundIndex = themes.findIndex(t => t.id === savedTheme);
-      if (foundIndex !== -1) {
-        setTheme(foundIndex);
-      }
-    }
-
-    // Click button to cycle color themes
-    colorBtn.addEventListener('click', function() {
-      const nextIndex = (currentThemeIndex + 1) % themes.length;
-      setTheme(nextIndex);
     });
   </script>
-
 </body>
 </html>
